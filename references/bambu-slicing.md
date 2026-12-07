@@ -149,3 +149,9 @@
 - 其他 → 擦料塔 → 勾 **Sparse layers off（實驗性）**，西文介面叫「Sin capas dispersas」，要開發者模式。不需要換色的層就不印擦料塔，擦料塔會輕很多。
 - **實測（A1 mini 分色吊飾，4mm 厚）**：只省 3%／2 分。擦料塔體積主要看清洗倍率（`flush_multiplier` 0.7 → −21%、0.5 → −34%），改塔寬和 `filament_prime_volume` 沒有影響。清洗倍率調低有帶色風險，要實印確認。
 - **風險**：擦料塔在高處會變得很稀疏，零件很高或離擦料塔很近時，噴頭可能撞倒它（影片有示範）。印之前在預覽裡拉到高處檢查。
+
+## 斜接縫（Scarf seam，2026-12-07 G-code 實測，02.09）
+- 要讓圓柱看不到接縫：工藝 `seam_slope_type` 和耗材 `filament_scarf_seam_type` **兩個都要設成 `external`（外輪廓）**。只改工藝那一個時，G-code 沒有任何斜坡動作（0 筆），因為耗材設定會蓋過它。
+- 驗證方法：`grep -cE '^G1 [^;]*Z[-0-9.]+[^;]* E' plate_1.gcode`。有開的話會有大量帶 Z 的擠出行（實測 10,749 行），沒開就是 0。
+- `seam_slope_conditional = 1`（條件斜接縫）：只用在平滑曲面，方角仍藏一般接縫。`apply_scarf_seam_on_circles = 1`。
+- 時間只多大約 1 分鐘（2h16m → 2h17m）。
