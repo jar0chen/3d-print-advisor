@@ -37,7 +37,7 @@
 | `bambu_feature_grid.py plate_1.gcode Ironing "X:欄,…" "Y:列,…" [--ref E/mm:值]` | 測試片逐格量某特徵的 E/mm 和速度，對照刻的數字；設定錯位時切片照樣成功，只有這樣才抓得到 |
 
 ## 3mf 結構
-- 3mf 是 zip。參數在 `Metadata/project_settings.config`（JSON），改過的 key 要加進 `different_settings_to_system[0]`（分號分隔；有些檔案沒有這個欄位，要能容忍）。
+- 3mf 是 zip。參數在 `Metadata/project_settings.config`（JSON），改過的 key 要依類別加進 `different_settings_to_system`：`[0]` 切片設定、`[1..n]` 各耗材、最後一格是印表機（分號分隔；有些檔案沒有這個欄位，要能容忍）。**耗材參數（風扇、溫度、耗材流量等）只寫進 `[0]` 時，CLI 切片看起來正確，但 GUI 開檔會重新載入系統耗材值把它蓋掉**（2026-12-08 實測：overhang_fan_speed 100 在 GUI 切片變 50）。寫進 `[1]` 後 GUI 會保留（同日 GUI 匯出檔實測確認）。
 - 物件層級的覆寫設定在 `Metadata/model_settings.config` 的 `<object>` 底下（`<metadata key="..." value="..."/>`）。
 - 分色資訊在 `3D/Objects/*.model` 的 `paint_color` 屬性。
 - `.gcode.3mf`（匯出切片檔）不一定有可編輯的模型；要改模型請使用者用「儲存專案」。
