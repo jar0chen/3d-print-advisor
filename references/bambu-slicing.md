@@ -155,3 +155,9 @@
 - 驗證方法：`grep -cE '^G1 [^;]*Z[-0-9.]+[^;]* E' plate_1.gcode`。有開的話會有大量帶 Z 的擠出行（實測 10,749 行），沒開就是 0。
 - `seam_slope_conditional = 1`（條件斜接縫）：只用在平滑曲面，方角仍藏一般接縫。`apply_scarf_seam_on_circles = 1`。
 - 時間只多大約 1 分鐘（2h16m → 2h17m）。
+
+## 首層輪廓和填充用不同線寬（Bambu 02.09 實測）
+- `initial_layer_line_width` 大於 0 時，首層所有線都用這個寬度。
+- 要讓首層外圈寬（比較黏得住）、底面填充細（比較平）：全域 `initial_layer_line_width` 設 **0**，再加高度範圍 0–首層高度，在範圍裡設 `outer_wall_line_width`、`inner_wall_line_width`（例 0.5）和 `internal_solid_infill_line_width`（例 0.32）。首層的底面用的是 internal_solid_infill_line_width。
+- 範圍只影響首層，第 2 層以上不變。驗證方式：用 G-code 第 1 層各 FEATURE 的每 mm 出料量反推線寬。
+- 首層速度（`initial_layer_infill_speed` 等）寫在物件層級沒有效果，只能設在全域。
