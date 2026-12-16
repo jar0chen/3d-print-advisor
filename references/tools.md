@@ -65,3 +65,8 @@
 - 把物件往下沉（item 的 Z 平移變小）切片也能少印底部，但 Bambu 介面開檔可能把它拉回板上；**直接把網格底部切掉比較可靠**。
 - 只縮 XY：改 build item 的矩陣。注意有旋轉的 item（STEP 匯入常見 Y 朝上），要縮的是對應到熱床 X、Y 的那兩個係數，高度係數不動。
 - **`bambu_3mf_objects.py swap` 沒加 `--file` 會換掉 3mf 裡所有物件檔的網格**（盤上多個不同模型時會全部變成同一個）。只換一個模型時一定要加 `--file object_N.model`；同一個 object 檔被兩個物件共用時，兩個會一起換（正好適合「盤上兩顆同款」）。
+
+## CLI 切片跟 GUI 結果不一樣：舊專案缺 key（2026-12-16 實測）
+- 用舊版 Bambu（例如 02.08）存的 3mf，缺少新版才有的 key（例如 02.09 的 `initial_layer_infill_line_width`）。GUI 開檔時會用系統預設補上（0.4 噴嘴是 0.5），CLI 則沿用舊的行為（跟著 `initial_layer_line_width` 走）。所以 **CLI 切片驗證過了，實際印出來還是錯的**。
+- 拿舊專案改之前，先用使用者「印得好」的新檔比對：`set(新檔 keys) - set(舊檔 keys)`，有影響的 key 就明確寫進去（`bambu_3mf_set.py` 會顯示「未知參數」警告，但還是會寫入）。
+- 用 G-code 檔頭確認：`grep '^; initial_layer_infill_line_width'`，沒有這一行就代表專案缺這個 key。
